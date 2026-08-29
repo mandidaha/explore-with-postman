@@ -1,0 +1,171 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * ENGAGEMENT FOR POND — editorial design system.
+ * Off-white / black / editorial orange / bright yellow.
+ */
+
+@theme inline {
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-xl: 2px;
+  --radius-2xl: 2px;
+  --radius-3xl: 2px;
+  --radius-4xl: 2px;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ink: var(--ink);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-highlight: var(--highlight);
+  --color-highlight-foreground: var(--highlight-foreground);
+  --font-display: "Anton", "Arial Narrow", sans-serif;
+  --font-sans: "DM Sans", ui-sans-serif, system-ui, sans-serif;
+}
+
+:root {
+  --radius: 0px;
+  --background: oklch(0.955 0.011 89.5); /* #F3F1EB */
+  --foreground: oklch(0.18 0 0); /* #111111 */
+  --paper: oklch(0.978 0.006 89.5);
+  --sand: oklch(0.925 0.016 84);
+  --ink: oklch(0.18 0 0);
+  --card: oklch(0.978 0.006 89.5);
+  --card-foreground: oklch(0.18 0 0);
+  --popover: oklch(0.978 0.006 89.5);
+  --popover-foreground: oklch(0.18 0 0);
+  --primary: oklch(0.632 0.216 37.5); /* #F45116 */
+  --primary-foreground: oklch(0.99 0.005 89);
+  --secondary: oklch(0.18 0 0);
+  --secondary-foreground: oklch(0.978 0.006 89.5);
+  --muted: oklch(0.925 0.016 84);
+  --muted-foreground: oklch(0.48 0.01 70);
+  --accent: oklch(0.632 0.216 37.5);
+  --accent-foreground: oklch(0.99 0.005 89);
+  --highlight: oklch(0.887 0.176 96); /* #FFD400 */
+  --highlight-foreground: oklch(0.18 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.99 0.005 89);
+  --border: oklch(0.18 0 0 / 18%);
+  --input: oklch(0.18 0 0 / 25%);
+  --ring: oklch(0.632 0.216 37.5);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .display {
+    font-family: var(--font-display);
+    letter-spacing: -0.02em;
+    line-height: 0.88;
+    text-transform: uppercase;
+  }
+}
+
+@utility label-xs {
+  font-size: 0.6875rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+
+@utility rule-orange {
+  height: 2px;
+  background: var(--primary);
+  width: 100%;
+}
+
+@utility hairline {
+  border: 1px solid var(--ink);
+}
+
+@utility editorial-card {
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.4s ease,
+    color 0.4s ease,
+    box-shadow 0.4s ease;
+
+  &:hover {
+    transform: translateY(-4px);
+    box-shadow: 10px 10px 0 var(--ink);
+  }
+}
+
+@utility zoom-media {
+  overflow: hidden;
+
+  & img {
+    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover img {
+    transform: scale(1.06);
+  }
+}
+
+@utility arrow-slide {
+  & .arrow {
+    display: inline-block;
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  &:hover .arrow {
+    transform: translateX(6px);
+  }
+}
+
+@utility reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+
+  &[data-visible="true"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility diagonal-line {
+  position: absolute;
+  height: 1px;
+  transform-origin: left center;
+}
